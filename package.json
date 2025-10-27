@@ -1,0 +1,42 @@
+{
+  "name": "simple-jumpy",
+  "displayName": "Simple Jumpy",
+  "description": "Jump to any visible word using 2-letter codes",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:extension.jumpMode"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "extension.jumpMode",
+        "title": "Toggle Jump Mode"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "extension.jumpMode",
+        "key": "shift+enter",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
+
